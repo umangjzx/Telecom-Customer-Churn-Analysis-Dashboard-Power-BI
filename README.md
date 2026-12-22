@@ -13,6 +13,25 @@ The Power BI dashboard visualizes customer demographics, contract types, payment
 
 ---
 
+## Architecture
+
+Data flow of the dashboard and of the repo's verification script (derived from the `.pbix`, `analysis/` and `.github/workflows/ci.yml`).
+
+```mermaid
+flowchart LR
+    src["Telco customer churn data<br/>7,043 customers"] --> tbl["WA_Fn-UseC_-Telco-Customer-Churn table<br/>inside customer churn.pbix"]
+    tbl --> kpi["KPI cards<br/>churn rate, customers, revenue"]
+    tbl --> vis["Charts and slicers<br/>tenure group, contract, payment method,<br/>internet service, active vs churned"]
+    tbl --> ver["analysis/verify_kpis.py<br/>PBIXRay reads the table"]
+    ver --> res["results/verified_kpis.json"]
+    res --> tst["tests/test_kpis.py"]
+    tst --> ci["GitHub Actions CI<br/>pytest + saved results are current"]
+```
+
+- **Data table, KPI cards, charts and slicers**: live inside `customer churn.pbix`. The source CSV is not stored in the repo.
+- **Verification**: `analysis/verify_kpis.py` recomputes the numbers from the table embedded in the `.pbix` and writes `results/verified_kpis.json`.
+- **Checks**: `tests/test_kpis.py` and `.github/workflows/ci.yml` (pytest, then a diff to confirm the saved results are current).
+
 ## 📈 Key Metrics (KPIs)
 
 | KPI | Value |
