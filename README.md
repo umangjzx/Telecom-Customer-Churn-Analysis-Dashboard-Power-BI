@@ -21,8 +21,8 @@ The Power BI dashboard visualizes customer demographics, contract types, payment
 | **Total Customers** | **7,043** |
 | **Active Customers** | **5,174** |
 | **Churned Customers** | **1,869** |
-| **Total Revenue** | **$456.12K** |
-| **Lost Revenue** | **$139.13K** |
+| **Total Revenue** (monthly recurring, see note below) | **$456.12K** |
+| **Lost Revenue** (monthly recurring of churned customers) | **$139.13K** |
 
 ---
 
@@ -55,3 +55,15 @@ The Power BI dashboard visualizes customer demographics, contract types, payment
 ✔ Active vs Churned Customer Trend  
 ✔ Revenue comparison (Active vs Churned)  
 ✔ Fully dynamic KPI cards based on filters  
+
+---
+
+## ✅ Verified numbers
+
+Every figure above was recomputed from the data stored inside `customer churn.pbix` (no Power BI needed): `python analysis/verify_kpis.py`, results in `results/verified_kpis.json`, checked by `pytest` and CI. The dataset is the public IBM Telco Customer Churn table (7,043 customers).
+
+- The KPI cards match exactly: 7,043 customers, 5,174 active, 1,869 churned (26.54%, shown rounded as 27%).
+- **"Total Revenue" is the sum of `MonthlyCharges`**: one month of recurring charges, not revenue earned to date. So the $139.13K "lost revenue" is **monthly**: the churned customers were paying 30.5% of the monthly total, about **$1.67M a year** if it kept recurring (12 x $139.13K).
+- Churn rate by group, as the insights claim: first-year customers **47.4%** vs 4-6 years **9.5%**; month-to-month **42.7%** vs two-year **2.8%**; electronic check **45.3%** vs automatic bank transfer 16.7% and credit card 15.2%.
+- Two things the dashboard shows but the insights don't say: **fiber optic customers churn at 41.9%** (DSL 19.0%, no internet 7.4%), and **senior citizens at 41.7%** (others 23.6%). Gender makes no difference (26.9% vs 26.2%).
+- These are associations in one snapshot, not causes: for example, month-to-month customers are also newer and more often on electronic check.

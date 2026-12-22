@@ -1,0 +1,99 @@
+{
+  "rows": 7043,
+  "kpis": {
+    "total_customers": 7043,
+    "active_customers": 5174,
+    "churned_customers": 1869,
+    "churn_rate_pct": 26.54,
+    "monthly_recurring_revenue": 456116.6,
+    "monthly_revenue_of_churned": 139130.85,
+    "share_of_monthly_revenue_lost_pct": 30.5,
+    "annualised_lost_revenue": 1669570.0
+  },
+  "churn_pct_by": {
+    "Tenure Group": {
+      "0-1 year": {
+        "customers": 2186,
+        "churn_pct": 47.4
+      },
+      "1-2 years": {
+        "customers": 1024,
+        "churn_pct": 28.7
+      },
+      "2-4 years": {
+        "customers": 1594,
+        "churn_pct": 20.4
+      },
+      "4-6 years": {
+        "customers": 2239,
+        "churn_pct": 9.5
+      }
+    },
+    "Contract": {
+      "Month-to-month": {
+        "customers": 3875,
+        "churn_pct": 42.7
+      },
+      "One year": {
+        "customers": 1473,
+        "churn_pct": 11.3
+      },
+      "Two year": {
+        "customers": 1695,
+        "churn_pct": 2.8
+      }
+    },
+    "PaymentMethod": {
+      "Bank transfer (automatic)": {
+        "customers": 1544,
+        "churn_pct": 16.7
+      },
+      "Credit card (automatic)": {
+        "customers": 1522,
+        "churn_pct": 15.2
+      },
+      "Electronic check": {
+        "customers": 2365,
+        "churn_pct": 45.3
+      },
+      "Mailed check": {
+        "customers": 1612,
+        "churn_pct": 19.1
+      }
+    },
+    "InternetService": {
+      "DSL": {
+        "customers": 2421,
+        "churn_pct": 19.0
+      },
+      "Fiber optic": {
+        "customers": 3096,
+        "churn_pct": 41.9
+      },
+      "No": {
+        "customers": 1526,
+        "churn_pct": 7.4
+      }
+    },
+    "SeniorCitizen": {
+      "0": {
+        "customers": 5901,
+        "churn_pct": 23.6
+      },
+      "1": {
+        "customers": 1142,
+        "churn_pct": 41.7
+      }
+    },
+    "gender": {
+      "Female": {
+        "customers": 3488,
+        "churn_pct": 26.9
+      },
+      "Male": {
+        "customers": 3555,
+        "churn_pct": 26.2
+      }
+    }
+  }
+}
