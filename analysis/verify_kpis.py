@@ -50,7 +50,8 @@ def run() -> dict:
 
 if __name__ == "__main__":
     r = run()
-    (ROOT / "results" / "verified_kpis.json").write_text(json.dumps(r, indent=2) + "\n", encoding="utf-8")
+    with open(ROOT / "results" / "verified_kpis.json", "w", encoding="utf-8", newline="\n") as f:  # LF on every OS, so CI can diff it
+        f.write(json.dumps(r, indent=2) + "\n")
     print(json.dumps(r["kpis"], indent=2))
     for k, v in r["churn_pct_by"].items():
         print(k, {a: b["churn_pct"] for a, b in v.items()})
